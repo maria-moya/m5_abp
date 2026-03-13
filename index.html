@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <script defer type="module" src="./assets/js/script.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-dark w-100">
+            <div class="container-fluid d-flex justify-content-between align-items-start">
+                <h1 class="navbar-brand m-0">
+                    <i class="bi bi-clipboard2-data fs-4"></i>
+                    Gestor de tareas
+                </h1>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" id="buscador" placeholder="Buscar tarea">
+                    <button class="btn btn-dark" type="submit">Buscar</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <div id="contenedor-alertas" class="contenedor-alertas"></div>
+
+    <main class="font-main">
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="fondo-form">
+
+                        <h2 class="mb-4">Agregar Tarea</h2>
+
+                        <form id="form-tarea">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="nombre-tarea" class="form-label">Nombre de tarea: </label>
+                                    <input type="text" name="nombre" id="nombre-tarea" class="form-control"
+                                        placeholder="Ej: Revisar informe." required>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label for="descripcion-tarea" class="form-label">Descripción de tarea: </label>
+                                    <input type="text" name="descripcion" id="descripcion-tarea" class="form-control"
+                                        placeholder="Describe la tarea." required>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label for="estado-tarea" class="form-label">Estado: </label>
+                                    <select name="estado" id="estado-tarea" class="form-select" required>
+                                        <option value="">Seleccione estado</option>
+                                        <option value="pendiente">Pendiente</option>
+                                        <option value="finalizada">Finalizada</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label for="fecha-limite" class="form-label">Fecha límite: </label>
+                                    <input type="datetime-local" name="limite" class="form-control" id="fecha-limite">
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <input type="submit" id="btnCrearTarea" class="btn w-100" value="Crear Tarea">
+                            </div>
+                        </form>
+
+                        <div class="container mt-5">
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+                                    <div class="estado-box pendientes-box">
+                                        <div class="estado-header pendientes-header">
+                                            <i class="bi bi-hourglass-split"></i>
+                                            Tareas Pendientes
+                                            <span id="contador-pendientes"
+                                                class="badge bg-light text-dark ms-auto">0</span>
+                                        </div>
+
+                                        <div id="lista-pendientes" class="tareas-lista">
+                                            <!-- Tareas pendientes aquí -->
+                                        </div>
+
+                                        <div id="contenedor-pendientes" class="estado-contenido">
+                                            <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>
+                                            <p class="mensaje-vacio">Sin tareas pendientes</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col md-6">
+                                    <div class="estado-box finalizadas-box">
+                                        <div class="estado-header finalizadas-header">
+                                            <i class="bi bi-check-circle"></i>
+                                            Tareas finalizadas
+                                            <span id="contador-finalizadas"
+                                                class="badge bg-light text-dark ms-auto">0</span>
+                                        </div>
+
+                                        <div id="lista-finalizadas" class="tareas-lista">
+                                            <!-- Tareas finalizadas aquí -->
+                                        </div>
+
+                                        <div id="contenedor-finalizadas" class="estado-contenido">
+                                            <i class="bi bi-patch-check fs-1 d-block mb-2 opacity-50"></i>
+                                            <p class="mensaje-vacio">Aún no hay tareas finalizadas</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">© 2026 Gestor de Tareas</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
